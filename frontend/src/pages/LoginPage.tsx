@@ -79,6 +79,12 @@ export function LoginPage() {
                 </div>
               </div>
 
+              <div className="text-right text-sm">
+                <Link className="font-semibold text-primary hover:underline" to="/forgot-password">
+                  Forgot your password?
+                </Link>
+              </div>
+
               {error ? (
                 <div className="rounded-xl border border-danger/30 bg-danger/10 px-4 py-3 text-sm text-foreground">
                   {error}

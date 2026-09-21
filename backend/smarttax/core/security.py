@@ -1,6 +1,7 @@
 ﻿from datetime import datetime, timedelta, timezone
 from typing import Any
 import hashlib
+import secrets
 
 import bcrypt
 from jose import jwt
@@ -26,6 +27,15 @@ def verify_password(password: str, password_hash: str) -> bool:
         return bcrypt.checkpw(_bcrypt_input(password), password_hash.encode("utf-8"))
     except Exception:
         return False
+
+
+def create_password_reset_token() -> tuple[str, str]:
+    token = secrets.token_urlsafe(32)
+    return token, hashlib.sha256(token.encode("utf-8")).hexdigest()
+
+
+def hash_reset_token(token: str) -> str:
+    return hashlib.sha256(token.encode("utf-8")).hexdigest()
 
 
 def create_access_token(*, subject: str, extra: dict[str, Any] | None = None) -> str:

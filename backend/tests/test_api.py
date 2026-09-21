@@ -13,7 +13,12 @@ from smarttax.main import app  # noqa: E402
 class SmartTaxApiTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.client = TestClient(app)
+        cls.client_context = TestClient(app)
+        cls.client = cls.client_context.__enter__()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.client_context.__exit__(None, None, None)
 
     def test_register_login_and_me(self):
         payload = {
@@ -101,6 +106,48 @@ class SmartTaxApiTests(unittest.TestCase):
         self.assertEqual(unrelated_resp.status_code, 200)
         unrelated_data = unrelated_resp.json()
         self.assertFalse(unrelated_data['in_scope'])
+
+    def test_password_reset_token_is_single_use(self):
+        payload = {
+            'full_name': 'Reset User',
+            'email': 'reset@example.com',
+            'password': 'OldPassword123',
+        }
+
+        register_resp = self.client.post('/api/auth/register', json=payload)
+        self.assertEqual(register_resp.status_code, 200)
+
+        request_resp = self.client.post(
+            '/api/auth/password-reset/request',
+            json={'email': payload['email']},
+        )
+        self.assertEqual(request_resp.status_code, 200)
+        reset_token = request_resp.json()['reset_token']
+        self.assertIsInstance(reset_token, str)
+
+        confirm_resp = self.client.post(
+            '/api/auth/password-reset/confirm',
+            json={'token': reset_token, 'password': 'NewPassword123'},
+        )
+        self.assertEqual(confirm_resp.status_code, 200)
+
+        old_login = self.client.post('/api/auth/login', json={
+            'email': payload['email'],
+            'password': payload['password'],
+        })
+        self.assertEqual(old_login.status_code, 401)
+
+        new_login = self.client.post('/api/auth/login', json={
+            'email': payload['email'],
+            'password': 'NewPassword123',
+        })
+        self.assertEqual(new_login.status_code, 200)
+
+        reused_token = self.client.post(
+            '/api/auth/password-reset/confirm',
+            json={'token': reset_token, 'password': 'AnotherPassword123'},
+        )
+        self.assertEqual(reused_token.status_code, 400)
 
 
 if __name__ == '__main__':

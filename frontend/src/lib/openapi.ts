@@ -17,6 +17,14 @@ export interface paths {
     /** Login */
     post: operations["login_api_auth_login_post"];
   };
+  "/api/auth/password-reset/request": {
+    /** Request Password Reset */
+    post: operations["request_password_reset_api_auth_password_reset_request_post"];
+  };
+  "/api/auth/password-reset/confirm": {
+    /** Confirm Password Reset */
+    post: operations["confirm_password_reset_api_auth_password_reset_confirm_post"];
+  };
   "/api/auth/me": {
     /** Me */
     get: operations["me_api_auth_me_get"];
@@ -92,6 +100,28 @@ export interface components {
       email: string;
       /** Password */
       password: string;
+    };
+    /** PasswordResetConfirmIn */
+    PasswordResetConfirmIn: {
+      /** Token */
+      token: string;
+      /** Password */
+      password: string;
+    };
+    /** PasswordResetRequestIn */
+    PasswordResetRequestIn: {
+      /**
+       * Email
+       * Format: email
+       */
+      email: string;
+    };
+    /** PasswordResetRequestOut */
+    PasswordResetRequestOut: {
+      /** Message */
+      message: string;
+      /** Reset Token */
+      reset_token?: string | null;
     };
     /** RegisterIn */
     RegisterIn: {
@@ -298,6 +328,52 @@ export interface operations {
       200: {
         content: {
           "application/json": components["schemas"]["TokenOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  /** Request Password Reset */
+  request_password_reset_api_auth_password_reset_request_post: {
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["PasswordResetRequestIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        content: {
+          "application/json": components["schemas"]["PasswordResetRequestOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  /** Confirm Password Reset */
+  confirm_password_reset_api_auth_password_reset_confirm_post: {
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["PasswordResetConfirmIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        content: {
+          "application/json": {
+            [key: string]: string;
+          };
         };
       };
       /** @description Validation Error */

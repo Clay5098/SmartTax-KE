@@ -40,3 +40,5 @@ Thumbs.db
 
 # Misc
 .sixth/
+
+/backend/venv/

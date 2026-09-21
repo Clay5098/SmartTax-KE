@@ -1,7 +1,10 @@
 ﻿import {
   BarChart3,
+  Building2,
   BookOpen,
+  CalendarClock,
   FileText,
+  Home,
   LayoutDashboard,
   LogOut,
   MessageCircle,
@@ -10,6 +13,8 @@
   ShieldAlert,
   Sun,
   Wallet,
+  Megaphone,
+  type LucideIcon,
 } from 'lucide-react'
 import { NavLink, Outlet } from 'react-router-dom'
 
@@ -24,7 +29,7 @@ function NavItem({
   label,
 }: {
   to: string
-  icon: any
+  icon: LucideIcon
   label: string
 }) {
   return (
@@ -55,7 +60,10 @@ export function AppShell() {
 
   const nav = useMemo(
     () => [
-      { to: '/', icon: LayoutDashboard, label: 'Dashboard' },
+      { to: '/', icon: LayoutDashboard, label: 'Overview' },
+      { to: '/properties', icon: Building2, label: 'My properties' },
+      { to: '/listings', icon: Megaphone, label: 'Property listings' },
+      { to: '/maintenance', icon: CalendarClock, label: 'Maintenance' },
       { to: '/transactions', icon: Wallet, label: 'Transactions' },
       { to: '/returns', icon: FileText, label: 'Draft Returns' },
       { to: '/risk', icon: ShieldAlert, label: 'Risk Alerts' },
@@ -69,15 +77,15 @@ export function AppShell() {
     <div className="min-h-screen bg-background">
       <div className="mx-auto flex min-h-screen max-w-[1320px] gap-4 px-4 py-4">
         <aside className="hidden w-72 shrink-0 lg:block">
-          <div className="card h-full p-4">
+          <div className="card h-full border-white/60 bg-[#fbfaf6]/90 p-4 shadow-[0_20px_60px_rgba(45,55,40,0.08)] dark:border-border dark:bg-surface/90">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-primary to-accent text-primaryFg shadow-soft">
-                  <span className="font-display text-lg font-bold">S</span>
+                <div className="brand-mark grid h-11 w-11 place-items-center rounded-2xl text-white shadow-soft">
+                  <Home className="h-5 w-5" strokeWidth={2.4} />
                 </div>
                 <div>
-                  <div className="font-display text-base font-bold">SmartTax KE</div>
-                  <div className="text-xs text-muted">Compliance made simpler</div>
+                  <div className="font-display text-base font-bold tracking-tight">SmartTax <span className="text-primary">KE</span></div>
+                  <div className="text-xs text-muted">Homes, handled beautifully</div>
                 </div>
               </div>
 
@@ -125,7 +133,7 @@ export function AppShell() {
         <main className="flex-1">
           <div className="card p-4 lg:hidden">
             <div className="flex items-center justify-between">
-              <div className="font-display text-base font-bold">SmartTax KE</div>
+              <div className="flex items-center gap-2 font-display text-base font-bold"><div className="brand-mark grid h-8 w-8 place-items-center rounded-xl text-white"><Home className="h-4 w-4" /></div>SmartTax <span className="text-primary">KE</span></div>
               <div className="flex items-center gap-2">
                 <button
                   className="btn-ghost rounded-xl p-2"

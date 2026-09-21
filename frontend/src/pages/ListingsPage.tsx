@@ -1,0 +1,18 @@
+import { ArrowUpRight, BedDouble, Heart, MapPin, Share2, Sparkles } from 'lucide-react'
+import { useState } from 'react'
+
+const listings = [
+  { title: 'Sunlit two-bedroom apartment', place: 'The Olive House, Kilimani', price: 'KES 85,000 / month', detail: '2 beds  ·  2 baths  ·  118 m²', image: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85', tag: 'New this week' },
+  { title: 'Garden villa with quiet mornings', place: 'Garden View Villas, Karen', price: 'KES 120,000 / month', detail: '3 beds  ·  2 baths  ·  210 m²', image: 'https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=1200&q=85', tag: 'Featured' },
+  { title: 'A coastal pause in Nyali', place: 'Mombasa Breeze, Nyali', price: 'KES 9,500 / night', detail: '1 bed  ·  1 bath  ·  Sea view', image: 'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85', tag: 'Short stay' },
+]
+
+export function ListingsPage() {
+  const [saved, setSaved] = useState<string[]>([])
+  const toggleSaved = (title: string) => setSaved((current) => current.includes(title) ? current.filter((item) => item !== title) : [...current, title])
+  return <div className="space-y-6">
+    <section className="relative overflow-hidden rounded-[28px] bg-[#c98552] px-6 py-9 text-[#fffaf2] lg:px-10"><div className="absolute inset-y-0 right-0 w-2/5 bg-[url('https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=900&q=80')] bg-cover bg-center opacity-25" /><div className="relative max-w-xl"><div className="eyebrow text-[#fff0d7]">Property marketing</div><h1 className="mt-3 font-display text-3xl font-bold lg:text-5xl">Let the right people find their way home.</h1><p className="mt-4 max-w-lg text-sm leading-6 text-white/80">Create thoughtful listings, share the details that matter, and keep a warm pulse on interest.</p><button className="btn mt-6 bg-[#fff4df] text-[#8e5638] hover:bg-white"><Sparkles className="h-4 w-4" /> Create a listing</button></div></section>
+    <div className="flex items-end justify-between"><div><div className="eyebrow">Active listings</div><h2 className="mt-1 font-display text-2xl font-bold">Places with a story to tell</h2></div><button className="btn-ghost hidden sm:inline-flex"><Share2 className="h-4 w-4" /> Share all</button></div>
+    <div className="grid gap-5 lg:grid-cols-3">{listings.map((listing) => <article className="overflow-hidden rounded-[22px] border border-border bg-surface shadow-[0_12px_30px_rgba(122,79,41,0.09)]" key={listing.title}><div className="relative h-56"><img src={listing.image} alt={listing.title} className="h-full w-full object-cover" /><span className="absolute left-4 top-4 rounded-full bg-[#fff8ed]/95 px-3 py-1 text-xs font-bold text-[#8e5638]">{listing.tag}</span><button className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-[#8e5638]" aria-label={`Save ${listing.title}`} onClick={() => toggleSaved(listing.title)}><Heart className={saved.includes(listing.title) ? 'h-4 w-4 fill-current' : 'h-4 w-4'} /></button></div><div className="p-5"><h3 className="font-display text-xl font-bold">{listing.title}</h3><p className="mt-2 flex items-center gap-1.5 text-sm text-muted"><MapPin className="h-3.5 w-3.5" />{listing.place}</p><p className="mt-4 text-sm text-muted"><BedDouble className="mr-1 inline h-4 w-4" />{listing.detail}</p><div className="mt-5 flex items-center justify-between border-t border-border pt-4"><div className="font-bold text-primary">{listing.price}</div><button className="btn-ghost px-2 text-xs">View <ArrowUpRight className="h-3.5 w-3.5" /></button></div></div></article>)}</div>
+  </div>
+}
